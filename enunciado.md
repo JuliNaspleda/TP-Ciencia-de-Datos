@@ -9,7 +9,7 @@
 
 ### Caso propuesto
 
-La empresa “Business Prop SRL” contrata nuestros servicios para que desarrollemos un modelo que permita predecir si las casas vendidas pagan o no comisión, cuando su precio de venta sea superior a un determinado valor US $300.000.
+La empresa “Business Prop SRL” contrata nuestros servicios para que desarrollemos un modelo que permita predecir si las casas vendidas pagan o no comisión, cuando su precio de venta sea superior a un determinado valor US $500.000.
 
 Para ello, nos comparten un dataset llamado `casas_entrenamiento.csv`, que contiene información de departamentos vendidos en distintos lugares de Argentina y el exterior. Este dataset será el que utilicemos para el entrenamiento del modelo construido.
 
@@ -24,7 +24,7 @@ Los set de datos disponibles son:
 
 Por cada predicción que el modelo acierte, la empresa les pagará US$ 100 en concepto de comisión, pero si fallan y cobran una comisión que no deberían, deben darle a Business Prop SRL una compensación de US$ 50.
 
-La evaluación de aprendizaje se considerará aprobada si la ganancia obtenida por el modelo sobre los datos desconocidos supera los U$S 500.000. Como referencia, la ganancia que calculará el modelo construido es sobre el porcentaje de los datos usados para testing (muestra del 30%), con lo que ese valor puede ser alrededor de U$S 166.000.
+La evaluación de aprendizaje se considerará aprobada si la ganancia obtenida por el modelo sobre los datos desconocidos supera los U$S 300.000. Como referencia, la ganancia que calculará el modelo construido es sobre el porcentaje de los datos usados para testing (muestra del 30%), con lo que ese valor puede ser alrededor de U$S 90.000.
 
 ### b. Entregable
 
