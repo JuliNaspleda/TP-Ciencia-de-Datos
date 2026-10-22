@@ -41,7 +41,28 @@ Cosas que faltan probar en `primer_parcial.ipynb`, con la sección donde irían.
 
 **Si se adopta un N reducido:** actualizar las secciones siguientes que usan `GRUPOS_MODELO` / `columnas_de` (umbral en la 24, test en la 25, interpretación en la 26 y modelo final en la 27), porque `PreparadorCasas` hoy selecciona por grupos y no por variables sueltas.
 
-## 3. Notas sobre el enfoque (solo referencia)
+## 3. Análisis de sobreajuste (_overfitting_)
+
+**Dónde:** una subsección nueva **23.1 "¿El modelo sobreajusta?"**, al final de la sección 23 ("Comparación final y combinación de modelos"), una vez elegido el ensamble y **antes** del umbral (24) y del test (25). Usa solo el entrenamiento (las `particiones_cv`), así que no toca el test.
+
+**Qué hay hoy y qué falta:**
+
+- La 21.1 (semillas) mide el sobreajuste **a la validación**: el optimismo de quedarse con la mejor de 15 configuraciones (≈ −900).
+- La 25 compara validación cruzada contra test (139,0k contra 145,2k): la validación no fue optimista.
+- Falta el diagnóstico clásico: **rendimiento en entrenamiento contra validación** del modelo.
+
+**Qué hacer:**
+
+1. **Entrenamiento contra validación por partición.** Para el _gradient boosting_, el _random forest_ y el ensamble (con sus variables elegidas), entrenar en los 4 folds y calcular AUC y ganancia (escala del test, umbral 1/3) **en esos mismos 4 folds** y en el fold de validación. Mostrar una tabla con las dos columnas y la brecha, promediada sobre las 5 particiones. Las variables de `X_entrenamiento` ya se calculan _out-of-fold_ dentro de cada partición (sección 16.1), así que la comparación es justa. La ganancia en entrenamiento hay que llevarla a la misma escala (dividir por la cantidad de avisos o escalar al tamaño del test) para que sea comparable.
+2. **Gradient boosting: ganancia según la cantidad de árboles.** Con `staged_predict_proba`, graficar la ganancia (y/o el AUC o la _log loss_) en entrenamiento y en validación a medida que se agregan árboles. Como se usa `early_stopping=False`, esto muestra si la cantidad de árboles elegida ya pasó el punto óptimo de validación (si la curva de validación baja al final, hay sobreajuste por exceso de árboles).
+3. **Random forest: aclarar cómo leer su brecha.** Con hojas de 1 aviso va a dar casi perfecto en entrenamiento (AUC ≈ 1): es esperable y **no** indica sobreajuste, porque el promedio de árboles independientes compensa. Lo que importa es la validación; la búsqueda de hiperparámetros ya mostró que hojas más grandes empeoran la validación. Opcional: informar `oob_score=True` como medida interna.
+4. **Conclusión que junte las tres comparaciones:** entrenamiento vs. validación cruzada (sobreajuste del modelo), una semilla vs. varias (sobreajuste de la selección, 21.1) y validación cruzada vs. test (25).
+
+**Complemento opcional:** en la 27.1 (curva de aprendizaje) agregar también la curva de **entrenamiento**, para tener la versión clásica con las dos curvas: la brecha entre ellas indica si más datos van a seguir ayudando.
+
+**Cuidados:** es un diagnóstico; si mostrara un sobreajuste fuerte (por ejemplo, que la validación del _gradient boosting_ cae con los últimos árboles), la corrección (menos árboles, más regularización) corresponde a la sección de hiperparámetros, no a esta.
+
+## 4. Notas sobre el enfoque (solo referencia)
 
 > **Nota:** esto queda solo como referencia personal. **No agregar nada de esta sección al notebook ni al informe final.**
 
